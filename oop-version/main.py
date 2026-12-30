@@ -114,23 +114,6 @@ class FinanceTracker:
         )
 
 
-def get_valid_amount():
-    while True:
-        amount_text = input("Enter amount: ")
-
-        try:
-            amount = float(amount_text)
-        except ValueError:
-            print("Please enter a valid number!")
-            continue
-
-        if amount <= 0:
-            print("Amount must be greater than zero!")
-            continue
-
-        return amount
-
-
 tracker = FinanceTracker()
 
 while True:
@@ -159,7 +142,7 @@ while True:
                 print("Transaction title cannot be empty!")
                 continue
 
-            amount = get_valid_amount()
+            amount = float(input("Enter amount: "))
             category = input("Enter category: ").strip()
 
             if not category:
