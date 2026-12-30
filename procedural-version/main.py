@@ -8,20 +8,11 @@ def add_transaction(transactions: list[dict]):
         print("Transaction title cannot be empty!")
         return
 
-    while True:
-        amount_text = input("Enter Transaction Amount: ")
+    transaction_amount = float(input("Enter Transaction Amount: "))
 
-        try:
-            transaction_amount = float(amount_text)
-        except ValueError:
-            print("Please enter a valid number!")
-            continue
-
-        if transaction_amount <= 0:
-            print("Amount must be greater than zero!")
-            continue
-
-        break
+    if transaction_amount <= 0:
+        print("Amount must be greater than zero!")
+        return
 
     while True:
         transaction_type = input(
